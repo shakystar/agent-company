@@ -135,7 +135,8 @@ test('relative internal symlinks are copied, reads do not follow them, and exter
   const second = join(root, 'second');
   await mkdir(second);
   await symlink('../outside.txt', join(source, 'escape.txt'));
-  await assert.rejects(prepareWorkspace(second, source, { runId: 'run-c', sourceRunId: 'run-a' }), /바깥/);
+  await assert.rejects(prepareWorkspace(second, source, { runId: 'run-c', sourceRunId: 'run-a' }),
+    /작업공간 바깥 심볼릭 링크|외부 심볼릭 링크는 계승하지 않습니다/);
   assert.deepEqual(await readdir(second), []);
 });
 

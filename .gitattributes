@@ -1,0 +1,5 @@
+# Preserve byte-pinned policy, installer and license inputs on Windows checkouts.
+worker/security/*.json -text
+desktop/notices/** -text
+desktop/providers/** -text
+desktop/src-tauri/windows/installer-template.nsi -text

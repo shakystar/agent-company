@@ -27,7 +27,7 @@
     "smoke:storage": "tsx scripts/smoke-storage.ts",
     "smoke:growth": "tsx scripts/smoke-growth.ts",
     "verify:sandbox": "tsx scripts/verify-sandbox.ts",
-    "test": "tsx --test --test-concurrency=4 tests/*.test.ts",
+    "test": "node --no-wasm-code-gc --import tsx --test --test-concurrency=4 tests/*.test.ts",
     "check": "npm run typecheck && npm test && npm run build"
   },
   "dependencies": {
