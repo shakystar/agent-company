@@ -7,6 +7,7 @@ permissions:
 jobs:
   platform:
     strategy:
+      fail-fast: false
       matrix:
         os: [ubuntu-latest, windows-latest]
     runs-on: ${{ matrix.os }}
@@ -20,6 +21,8 @@ jobs:
           node-version: 24
           cache: npm
       - run: npm ci
+      - name: Fetch locked dependencies for offline desktop notice checks
+        run: cargo fetch --locked --target x86_64-pc-windows-msvc --manifest-path desktop/src-tauri/Cargo.toml
       - run: npm run check
       - run: node --check worker/entry.mjs
   worker:

@@ -63,7 +63,8 @@ async function fixture(t: TestContext) {
   const sourceRuntime = new MigrationRuntime(sourceOwner), sourceRunId = randomUUID();
   sourceRuntime.spaces.get(sourceOwner)!.set(sourceRunId, { 'source-work.txt': Buffer.from('source work preserved').toString('base64') });
   const source = await exportOperatingWorkspace({ sourceRoot, backupRoot: sourceBackups, sourceOwner, destination: join(directory, 'source-export'),
-    wslExecutable: 'C:\\Windows\\System32\\wsl.exe', distro: 'Fixture' }, { freeSpace, createRuntime: async () => sourceRuntime });
+    // The export validates a host path. The target desktop settings below require a Windows path.
+    wslExecutable: join(directory, 'wsl.exe'), distro: 'Fixture' }, { freeSpace, createRuntime: async () => sourceRuntime });
   const paths = desktopPaths(join(directory, 'resources'), join(directory, 'appdata')); await mkdir(paths.distDir, { recursive: true });
   await writeFile(join(paths.distDir, 'index.html'), '<!doctype html><title>fixture</title>'); await mkdir(paths.appDataRoot);
   const installation = await openDesktopInstallation(paths), targetOwner = installation.workspaceKey; await installation.release();
