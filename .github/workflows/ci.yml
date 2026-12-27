@@ -11,7 +11,7 @@ jobs:
       matrix:
         os: [ubuntu-latest, windows-latest]
     runs-on: ${{ matrix.os }}
-    timeout-minutes: 15
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v7
         with:
@@ -25,6 +25,10 @@ jobs:
         shell: bash
         run: cargo metadata --format-version 1 --locked --filter-platform x86_64-pc-windows-msvc --manifest-path desktop/src-tauri/Cargo.toml > /dev/null
       - run: npm run check
+        # Use a canonical path instead of the Windows runner's 8.3 user alias.
+        env:
+          TEMP: ${{ runner.temp }}
+          TMP: ${{ runner.temp }}
       - run: node --check worker/entry.mjs
   worker:
     runs-on: ubuntu-latest

@@ -1,0 +1,4 @@
+# Preserve byte-pinned policy and license inputs on Windows checkouts.
+worker/security/*.json -text
+desktop/notices/** -text
+desktop/providers/** -text
